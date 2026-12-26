@@ -1,6 +1,6 @@
 # 🧠 NeuroLens — Brain MRI Classification
 
-🚀 **Live Website:** [https://neurolens-brain-mri-classification-1.onrender.com/]
+🚀 **Live Website:** [https://neurolens-mri-4y6h.onrender.com/](https://neurolens-mri-4y6h.onrender.com/)
 
 An educational AI project that classifies brain MRI images into four categories.# 🧠 NeuroLens — Brain MRI Classification
 
