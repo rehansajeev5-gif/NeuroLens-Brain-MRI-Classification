@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080b16">
+    <meta name="description"
+          content="NeuroLens is an educational AI workspace for brain MRI image classification.">
+
+    <title>NeuroLens — AI Imaging Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="./style.css">
+</head>
+
+<body>
+
+    <!-- Background atmosphere -->
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="grid-background"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <a class="brand" href="#" aria-label="NeuroLens home">
+
+            <span class="brand-mark">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <path d="M20 5V35M5 20H35"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          opacity=".35"/>
+
+                    <circle cx="20" cy="20" r="12"
+                            stroke="currentColor"
+                            stroke-width="1.5"/>
+
+                    <circle cx="20" cy="20" r="5"
+                            fill="currentColor"/>
+
+                    <circle cx="30" cy="10" r="3"
+                            fill="#9C8CFF"/>
+                </svg>
+            </span>
+
+            <span class="brand-name">
+                NeuroLens<span class="brand-period">.</span>
+            </span>
+
+        </a>
+
+        <div class="nav-links" aria-label="Main navigation">
+            <a href="#workspace">AI Workspace</a>
+            <a href="#tumor-guide">Tumor Guide</a>
+            <a href="#workflow">How It Works</a>
+        </div>
+
+        <a class="github-link"
+           href="https://github.com/rehansajeev5-gif/NeuroLens-Brain-MRI-Classification"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <span>GitHub</span>
+            <span aria-hidden="true">↗</span>
+
+        </a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- Hero section -->
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    COMPUTER VISION / MEDICAL IMAGING
+                </div>
+
+                <h1 class="hero-headline">
+                    See beyond<br>
+                    the <span class="gradient-text">image.</span><span class="hero-heading-cursor" aria-hidden="true"></span>
+                </h1>
+                <span class="hero-title-rule" aria-hidden="true"></span>
+
+                <p class="hero-description">
+                    An educational brain-MRI classification project powered by a
+                    trained deep-learning model. Explore four dataset labels,
+                    compare model scores, and inspect a Grad-CAM visualisation
+                    of image regions that influenced the prediction.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#workspace" class="hero-button">
+                        Explore workspace
+                        <span aria-hidden="true">↓</span>
+                    </a>
+
+                    <span class="hero-note">
+                        Educational AI prototype
+                    </span>
+
+                </div>
+
+                <div class="category-strip">
+
+                    <span class="category-label">SUPPORTED LABELS</span>
+
+                    <div class="category-list">
+                        <span class="category-pill">
+                            <i class="category-dot dot-cyan"></i>
+                            Glioma
+                        </span>
+
+                        <span class="category-pill">
+                            <i class="category-dot dot-purple"></i>
+                            Meningioma
+                        </span>
+
+                        <span class="category-pill">
+                            <i class="category-dot dot-blue"></i>
+                            No tumor
+                        </span>
+
+                        <span class="category-pill">
+                            <i class="category-dot dot-pink"></i>
+                            Pituitary
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Decorative neural illustration -->
+            <div class="hero-visual" aria-hidden="true">
+
+                <div class="visual-orbit orbit-outer"></div>
+                <div class="visual-orbit orbit-middle"></div>
+                <div class="visual-orbit orbit-inner"></div>
+
+                <div class="visual-glow"></div>
+
+                <div class="brain-visual">
+
+                    <svg viewBox="0 0 300 300"
+                         fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <defs>
+
+                            <linearGradient id="brainGradient"
+                                            x1="50"
+                                            y1="30"
+                                            x2="250"
+                                            y2="270"
+                                            gradientUnits="userSpaceOnUse">
+
+                                <stop stop-color="#79F3FF"/>
+                                <stop offset=".5" stop-color="#8D91FF"/>
+                                <stop offset="1" stop-color="#C18BFF"/>
+
+                            </linearGradient>
+
+                            <filter id="brainGlow"
+                                    x="-50%"
+                                    y="-50%"
+                                    width="200%"
+                                    height="200%">
+
+                                <feGaussianBlur stdDeviation="3"
+                                                result="blur"/>
+
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+
+                            </filter>
+
+                        </defs>
+
+                        <!-- Stylized decorative brain illustration -->
+                        <g stroke="url(#brainGradient)"
+                           stroke-width="2"
+                           stroke-linecap="round"
+                           stroke-linejoin="round"
+                           filter="url(#brainGlow)">
+
+                            <path d="M150 65
+                                     C133 44 103 52 97 75
+                                     C73 72 58 94 68 115
+                                     C48 132 59 157 77 165
+                                     C69 188 86 207 108 204
+                                     C116 226 139 231 150 214
+                                     Z"/>
+
+                            <path d="M150 65
+                                     C167 44 197 52 203 75
+                                     C227 72 242 94 232 115
+                                     C252 132 241 157 223 165
+                                     C231 188 214 207 192 204
+                                     C184 226 161 231 150 214
+                                     Z"/>
+
+                            <path d="M150 66V214"/>
+
+                            <path d="M97 75
+                                     C119 78 125 95 115 110
+                                     C104 124 111 140 130 143"/>
+
+                            <path d="M68 115
+                                     C92 110 105 124 101 143
+                                     C98 158 110 168 126 164"/>
+
+                            <path d="M77 165
+                                     C99 162 110 179 108 204"/>
+
+                            <path d="M203 75
+                                     C181 78 175 95 185 110
+                                     C196 124 189 140 170 143"/>
+
+                            <path d="M232 115
+                                     C208 110 195 124 199 143
+                                     C202 158 190 168 174 164"/>
+
+                            <path d="M223 165
+                                     C201 162 190 179 192 204"/>
+
+                            <path d="M115 110L138 116L150 101"/>
+
+                            <path d="M185 110L162 116L150 101"/>
+
+                            <path d="M101 143L127 137L150 151"/>
+
+                            <path d="M199 143L173 137L150 151"/>
+
+                            <path d="M108 184L132 177L150 190"/>
+
+                            <path d="M192 184L168 177L150 190"/>
+
+                        </g>
+
+                        <g fill="#91F4FF">
+                            <circle cx="150" cy="101" r="4"/>
+                            <circle cx="127" cy="137" r="3"/>
+                            <circle cx="173" cy="137" r="3"/>
+                            <circle cx="150" cy="190" r="4"/>
+                        </g>
+
+                    </svg>
+
+                </div>
+
+                <div class="visual-label label-top">
+                    <span class="label-pulse"></span>
+                    NEURAL MAPPING
+                </div>
+
+                <div class="visual-label label-bottom">
+                    <span>AI</span>
+                    IMAGE CLASSIFICATION
+                </div>
+
+                <div class="floating-node node-one"></div>
+                <div class="floating-node node-two"></div>
+                <div class="floating-node node-three"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Workspace -->
+        <section class="workspace-section" id="workspace">
+
+            <div class="section-heading">
+
+                <div>
+                    <div class="section-kicker">
+                        <span>01</span>
+                        YOUR WORKSPACE
+                    </div>
+
+                    <h2>Let's examine the <span>details.</span></h2>
+
+                    <p>
+                        Upload MRI images and explore your model's predictions.
+                    </p>
+                </div>
+
+                <div class="model-indicator ">
+
+                    <span class="model-indicator-dot"></span>
+
+                    <div>
+                        <strong>
+                            Checking API…
+                        </strong>
+
+                        <small>
+                            Checking API…
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="workspace-grid">
+
+                <!-- Upload panel -->
+                <section class="panel upload-panel">
+
+                    <div class="panel-header">
+
+                        <div class="panel-title-group">
+
+                            <span class="panel-number">01 / INPUT</span>
+
+                            <h3>Upload MRI scan</h3>
+
+                            <p>Choose the images you want to analyze.</p>
+
+                        </div>
+
+                        <span class="panel-symbol">↗</span>
+
+                    </div>
+
+
+                    <form id="uploadForm">
+
+                        <label class="dropzone" id="dropzone">
+
+                            <input
+                                id="images"
+                                type="file"
+                                name="images"
+                                accept=".jpg,.jpeg,.png,.webp"
+                                multiple
+                                required
+                            >
+
+                            <span class="upload-icon">
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     aria-hidden="true">
+
+                                    <path d="M12 16V4M7 9L12 4L17 9"
+                                          stroke="currentColor"
+                                          stroke-width="1.7"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+
+                                    <path d="M5 14V19C5 19.55 5.45 20 6 20H18C18.55 20 19 19.55 19 19V14"
+                                          stroke="currentColor"
+                                          stroke-width="1.7"
+                                          stroke-linecap="round"/>
+
+                                </svg>
+                            </span>
+
+                            <strong>Drop your images here</strong>
+
+                            <span class="dropzone-subtitle">
+                                or <span class="browse-text">browse files</span>
+                            </span>
+
+                            <div class="file-formats">
+                                <span>JPG</span>
+                                <span>PNG</span>
+                                <span>WEBP</span>
+                            </div>
+
+                            <small class="dropzone-footnote">
+                                Use de-identified images only. Uploads go to the NeuroLens API.
+                            </small>
+
+                        </label>
+
+
+                        <div class="selected-files">
+
+                            <div class="selected-files-heading">
+
+                                <span>SELECTED FILES</span>
+
+                                <span class="file-count" id="fileCount">0</span>
+
+                            </div>
+
+                            <div id="fileList" class="filelist">
+                                No images selected
+                            </div>
+
+                            <div id="filePreview" class="file-preview"></div>
+
+                        </div>
+
+
+                        <button
+                            id="submitBtn"
+                            class="primary"
+                            type="submit">
+
+                            <span class="button-content">
+                                <span class="button-icon">✳</span>
+                                Analyze images
+                            </span>
+
+                            <span class="button-arrow">↗</span>
+
+                        </button>
+
+                        <p class="upload-hint">
+                            <span>ⓘ</span>
+                            Use supported image files only.
+                        </p>
+
+                        <div class="analysis-pipeline" aria-label="Three steps in the analysis workflow">
+                            <div class="pipeline-heading">
+                                <span class="pipeline-orbit" aria-hidden="true">✳</span>
+                                <div><span class="pipeline-kicker">YOUR WORKFLOW</span><strong>From scan to insight</strong></div>
+                                <span class="pipeline-live"><i></i> READY</span>
+                            </div>
+                            <div class="pipeline-steps">
+                                <div class="pipeline-step"><span class="pipeline-number">01</span><span class="pipeline-symbol" aria-hidden="true">↥</span><strong>Upload</strong><small>Add an MRI image</small></div>
+                                <span class="pipeline-connector" aria-hidden="true"></span>
+                                <div class="pipeline-step"><span class="pipeline-number">02</span><span class="pipeline-symbol" aria-hidden="true">⌘</span><strong>Analyze</strong><small>Model evaluates it</small></div>
+                                <span class="pipeline-connector" aria-hidden="true"></span>
+                                <div class="pipeline-step"><span class="pipeline-number">03</span><span class="pipeline-symbol" aria-hidden="true">▤</span><strong>Review</strong><small>Explore the output</small></div>
+                            </div>
+                            <p class="pipeline-footnote">A transparent look at the steps in this educational AI demo.</p>
+                        </div>
+
+                        <div class="scan-readiness-card">
+                            <div class="scan-readiness-heading">
+                                <span class="readiness-icon">✦</span>
+                                <div>
+                                    <span class="readiness-eyebrow">BEFORE YOU ANALYZE</span>
+                                    <h4>Make your scan ready</h4>
+                                </div>
+                                <span class="readiness-status">3 QUICK TIPS</span>
+                            </div>
+                            <div class="readiness-tips">
+                                <div class="readiness-tip">
+                                    <span class="tip-check">01</span>
+                                    <div><strong>Use a clear image</strong><p>Avoid blurry or heavily cropped scans.</p></div>
+                                </div>
+                                <div class="readiness-tip">
+                                    <span class="tip-check">02</span>
+                                    <div><strong>Check the file format</strong><p>JPG, PNG, and WEBP are supported.</p></div>
+                                </div>
+                                <div class="readiness-tip">
+                                    <span class="tip-check">03</span>
+                                    <div><strong>Review the result carefully</strong><p>This AI demo is educational, not a diagnosis.</p></div>
+                                </div>
+                            </div>
+                            <div class="readiness-footer"><span class="readiness-pulse"></span> Your analysis starts when you select <b>Analyze images</b>.</div>
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- Results panel -->
+                <section class="panel results-panel" id="resultsPanel">
+
+                    <div class="panel-header">
+
+                        <div class="panel-title-group">
+
+                            <span class="panel-number">02 / OUTPUT</span>
+
+                            <h3>Analysis results</h3>
+
+                            <p>Your model output will appear here.</p>
+
+                        </div>
+
+                        <span class="result-badge">
+                            <span class="result-badge-dot"></span>
+                            MODEL OUTPUT
+                        </span>
+
+                    </div>
+
+
+                    <!-- Initial empty state -->
+                    <div id="empty" class="empty">
+
+                        <div class="empty-visual">
+
+                            <div class="empty-orbit empty-orbit-one"></div>
+                            <div class="empty-orbit empty-orbit-two"></div>
+
+                            <div class="empty-center">
+
+                                <svg viewBox="0 0 64 64"
+                                     fill="none"
+                                     aria-hidden="true">
+
+                                    <rect x="12"
+                                          y="12"
+                                          width="40"
+                                          height="40"
+                                          rx="12"
+                                          stroke="currentColor"
+                                          stroke-width="1.5"/>
+
+                                    <circle cx="32"
+                                            cy="32"
+                                            r="12"
+                                            stroke="currentColor"
+                                            stroke-width="1.5"
+                                            stroke-dasharray="3 4"/>
+
+                                    <circle cx="32"
+                                            cy="32"
+                                            r="4"
+                                            fill="currentColor"/>
+
+                                    <path d="M32 4V12M32 52V60M4 32H12M52 32H60"
+                                          stroke="currentColor"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"/>
+
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+                        <span class="empty-kicker">READY WHEN YOU ARE</span>
+
+                        <h3>Awaiting your image</h3>
+
+                        <p>
+                            Your results and class scores will appear here
+                            after you run an analysis.
+                        </p>
+
+                        <div class="empty-decoration">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- JavaScript inserts prediction cards here -->
+                    <div id="results"></div>
+
+                    <div id="analysisStatus"
+                         class="analysis-status"
+                         aria-live="polite"></div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- Detailed report and daily inspiration -->
+        <section class="report-hub" id="report-hub" aria-labelledby="report-hub-title">
+            <div class="report-hub-heading">
+                <div>
+                    <div class="section-kicker"><span>03</span> YOUR ANALYSIS, EXPLAINED</div>
+                    <h2 id="report-hub-title">A clearer view of <span>the result.</span></h2>
+                    <p>Turn the model output into a readable project report, then print or save it as a PDF for your records.</p>
+                </div>
+                <div class="report-heading-badge"><span class="report-live-dot"></span> REPORT BUILDER</div>
+            </div>
+
+            <div class="report-hub-grid">
+                <article class="detail-report-card" id="printReportCard">
+                    <div class="detail-report-top">
+                        <div class="report-icon">▤</div>
+                        <div>
+                            <span class="report-overline">NEUROLENS / OUTPUT SUMMARY</span>
+                            <h3>Detailed analysis report</h3>
+                        </div>
+                        <span class="report-status" id="reportStatus">AWAITING ANALYSIS</span>
+                    </div>
+                    <p class="report-intro">Run an MRI image analysis first. This report will capture the visible prediction output and model scores from the results panel.</p>
+                    <div class="report-fields">
+                        <div class="report-field"><span>01</span><div><strong>Predicted dataset label</strong><p id="reportPrediction">Will appear after analysis</p></div></div>
+                        <div class="report-field"><span>02</span><div><strong>Model output and class scores</strong><p id="reportScores">The output summary will be collected from the results panel.</p></div></div>
+                        <div class="report-field"><span>03</span><div><strong>Interpretation reminder</strong><p>This is a machine-learning classification result, not a confirmed diagnosis or a substitute for a radiologist.</p></div></div>
+                    </div>
+                    <div class="report-actions">
+                        <button class="report-print-button" id="printReportBtn" type="button">↗ Prepare & print report</button>
+                        <span>Tip: choose “Save as PDF” in the print dialog.</span>
+                    </div>
+                    <p class="report-note">Report content is copied from the results displayed on this page. It does not add new medical findings or verify the model's prediction.</p>
+                </article>
+
+                <aside class="daily-quote-card" aria-labelledby="dailyQuoteTitle">
+                    <div class="quote-card-top"><span class="quote-spark">✦</span><span>YOUR DAILY RESET</span><span class="quote-date" id="quoteDate"></span></div>
+                    <div class="quote-mark">“</div>
+                    <p class="daily-quote-text" id="dailyQuoteTitle">Great things are built one curious question at a time.</p>
+                    <div class="quote-divider"><span></span><span></span><span></span></div>
+                    <p class="quote-caption">A little reminder to keep learning, experimenting, and improving.</p>
+                    <button class="quote-refresh" id="newQuoteBtn" type="button">Show another quote <span>↻</span></button>
+                </aside>
+            </div>
+
+            <div class="insight-strip">
+                <div class="insight-strip-icon">◎</div>
+                <div><strong>One more thing to remember</strong><p>Model confidence is not the same as clinical certainty. Always interpret results in context, and leave medical decisions to qualified healthcare professionals.</p></div>
+                <span class="insight-strip-label">AI TRANSPARENCY</span>
+            </div>
+        </section>
+
+        <!-- Information cards -->
+        <section class="insights-section">
+
+            <div class="section-heading insights-heading">
+
+                <div>
+                    <div class="section-kicker">
+                        <span>04</span>
+                        INSIDE NEUROLENS
+                    </div>
+
+                    <h2>Technology with <span>transparency.</span></h2>
+
+                    <p>
+                        Understand what the model does and what its outputs mean.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="info-grid">
+
+                <article class="info-card">
+
+                    <div class="info-icon icon-cyan">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             aria-hidden="true">
+
+                            <rect x="3"
+                                  y="3"
+                                  width="7"
+                                  height="7"
+                                  rx="2"
+                                  stroke="currentColor"
+                                  stroke-width="1.5"/>
+
+                            <rect x="14"
+                                  y="3"
+                                  width="7"
+                                  height="7"
+                                  rx="2"
+                                  stroke="currentColor"
+                                  stroke-width="1.5"/>
+
+                            <rect x="3"
+                                  y="14"
+                                  width="7"
+                                  height="7"
+                                  rx="2"
+                                  stroke="currentColor"
+                                  stroke-width="1.5"/>
+
+                            <rect x="14"
+                                  y="14"
+                                  width="7"
+                                  height="7"
+                                  rx="2"
+                                  stroke="currentColor"
+                                  stroke-width="1.5"/>
+
+                        </svg>
+                    </div>
+
+                    <span class="info-label">01 / CLASSIFICATION</span>
+
+                    <h3>Four dataset categories</h3>
+
+                    <p>
+                        Explore predictions for glioma, meningioma, no-tumor,
+                        and pituitary labels in the dataset.
+                    </p>
+
+                </article>
+
+
+                <article class="info-card">
+
+                    <div class="info-icon icon-purple">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             aria-hidden="true">
+
+                            <path d="M4 19V5M4 19H21"
+                                  stroke="currentColor"
+                                  stroke-width="1.5"
+                                  stroke-linecap="round"/>
+
+                            <path d="M7 15L11 11L14 13L20 6"
+                                  stroke="currentColor"
+                                  stroke-width="1.8"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+
+                            <circle cx="20"
+                                    cy="6"
+                                    r="2"
+                                    fill="currentColor"/>
+
+                        </svg>
+                    </div>
+
+                    <span class="info-label">02 / MODEL SCORES</span>
+
+                    <h3>Inspect the outputs</h3>
+
+                    <p>
+                        Compare the scores returned by the model.
+                        These values are not necessarily calibrated probabilities.
+                    </p>
+
+                </article>
+
+
+                <article class="info-card">
+
+                    <div class="info-icon icon-pink">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             aria-hidden="true">
+
+                            <path d="M12 3L20 6V11C20 16 16.5 19.5 12 21C7.5 19.5 4 16 4 11V6L12 3Z"
+                                  stroke="currentColor"
+                                  stroke-width="1.5"
+                                  stroke-linejoin="round"/>
+
+                            <path d="M12 8V12"
+                                  stroke="currentColor"
+                                  stroke-width="1.8"
+                                  stroke-linecap="round"/>
+
+                            <circle cx="12"
+                                    cy="15"
+                                    r="1"
+                                    fill="currentColor"/>
+
+                        </svg>
+                    </div>
+
+                    <span class="info-label">03 / RESPONSIBLE AI</span>
+
+                    <h3>Research, not diagnosis</h3>
+
+                    <p>
+                        This educational prototype is not clinically validated.
+                        It must not be used to make medical decisions.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Tumor education guide -->
+        <section class="tumor-guide-section" id="tumor-guide">
+            <div class="section-heading guide-heading">
+                <div>
+                    <div class="section-kicker"><span>04</span> BRAIN MRI KNOWLEDGE CENTER</div>
+                    <h2>Know the <span>categories.</span></h2>
+                    <p>Learn what each label means, what is known about possible causes, and why an MRI label alone cannot establish a diagnosis.</p>
+                </div>
+                <span class="guide-side-note">EDUCATIONAL REFERENCE</span>
+            </div>
+
+            <div class="tumor-grid">
+                <article class="tumor-card tumor-glioma">
+                    <div class="tumor-card-top"><span class="tumor-index">01</span><span class="tumor-tag">GLIAL CELLS</span></div>
+                    <h3>Glioma</h3>
+                    <p class="tumor-definition">A group of tumors that begin in glial cells or related precursor cells in the brain or central nervous system. Behaviour ranges from slower-growing to aggressive, depending on the specific type.</p>
+                    <div class="tumor-detail"><strong>What causes it?</strong><p>The exact cause of most gliomas is unknown. They develop alongside genetic changes in cells; rare inherited syndromes and certain exposures, such as ionising radiation, can increase risk for some brain tumors.</p></div>
+                    <div class="tumor-detail"><strong>Why MRI matters</strong><p>MRI helps clinicians examine the tumor's location, size, and appearance. Imaging findings alone do not reliably determine every tumor's type or grade.</p></div>
+                </article>
+
+                <article class="tumor-card tumor-meningioma">
+                    <div class="tumor-card-top"><span class="tumor-index">02</span><span class="tumor-tag">MENINGES</span></div>
+                    <h3>Meningioma</h3>
+                    <p class="tumor-definition">A tumor that arises from the meninges, the protective layers surrounding the brain and spinal cord. Many are slow-growing and non-cancerous, but some behave more aggressively.</p>
+                    <div class="tumor-detail"><strong>What causes it?</strong><p>Most cases have no single known cause. Risk is associated with factors such as increasing age, certain inherited conditions, and previous radiation exposure; hormonal influences may also play a role.</p></div>
+                    <div class="tumor-detail"><strong>Why MRI matters</strong><p>MRI can show where a meningioma sits and how it relates to nearby structures. Clinical decisions depend on the full scan, symptoms, growth over time, and specialist assessment.</p></div>
+                </article>
+
+                <article class="tumor-card tumor-pituitary">
+                    <div class="tumor-card-top"><span class="tumor-index">03</span><span class="tumor-tag">PITUITARY GLAND</span></div>
+                    <h3>Pituitary tumor</h3>
+                    <p class="tumor-definition">A growth in or around the pituitary gland, which helps regulate hormones. Many pituitary tumors are benign, but they may affect hormone production or press on nearby structures.</p>
+                    <div class="tumor-detail"><strong>What causes it?</strong><p>The cause of most pituitary tumors is not known. Changes acquired in pituitary cells may contribute; rare inherited conditions, including MEN1 and other genetic syndromes, can increase risk.</p></div>
+                    <div class="tumor-detail"><strong>Why MRI matters</strong><p>Dedicated imaging can help examine the pituitary region. Hormone testing, symptoms, and medical evaluation may also be needed to understand a finding.</p></div>
+                </article>
+
+                <article class="tumor-card tumor-normal">
+                    <div class="tumor-card-top"><span class="tumor-index">04</span><span class="tumor-tag">DATASET LABEL</span></div>
+                    <h3>No-tumor class</h3>
+                    <p class="tumor-definition">This is the dataset label <code>notumor</code>. It means the model selected the class associated with images labelled as not showing a tumor in its training data.</p>
+                    <div class="tumor-detail"><strong>What does it mean?</strong><p>It does not prove that a scan is normal or rule out disease. The model can make mistakes and may not generalise to images from other scanners, hospitals, or patient groups.</p></div>
+                    <div class="tumor-detail"><strong>How to interpret it</strong><p>Use this output only for project demonstration and learning. Real clinical interpretation belongs to qualified healthcare professionals.</p></div>
+                </article>
+            </div>
+            <div class="source-note">
+                <span aria-hidden="true">ⓘ</span>
+                <p><strong>Medical accuracy note:</strong> The causes of most brain tumors are not fully understood. These summaries describe general research knowledge, not the cause of any individual person's tumor. References: <a href="https://www.cancer.gov/types/brain/patient/adult-brain-treatment-pdq" target="_blank" rel="noopener noreferrer">National Cancer Institute — CNS tumors</a>, <a href="https://www.cancer.gov/types/pituitary/what-are-pituitary-tumors" target="_blank" rel="noopener noreferrer">NCI — pituitary tumors</a>, and <a href="https://www.cancer.org/cancer/types/brain-spinal-cord-tumors-adults/causes-risks-prevention.html" target="_blank" rel="noopener noreferrer">American Cancer Society — causes and risk factors</a>.</p>
+            </div>
+        </section>
+
+        <!-- Model workflow -->
+        <section class="workflow-section" id="workflow">
+            <div class="section-heading guide-heading">
+                <div>
+                    <div class="section-kicker"><span>06</span> FROM IMAGE TO OUTPUT</div>
+                    <h2>Inside the <span>AI pipeline.</span></h2>
+                    <p>A clear view of the steps performed by this project when an image is submitted.</p>
+                </div>
+            </div>
+            <div class="workflow-grid">
+                <article class="workflow-card"><span class="workflow-number">01</span><div class="workflow-icon">↥</div><h3>Image input</h3><p>The user selects a supported JPG, PNG, or WEBP image for the demonstration.</p></article>
+                <article class="workflow-card"><span class="workflow-number">02</span><div class="workflow-icon">▦</div><h3>Preprocessing</h3><p>The image is resized to 224 × 224 pixels, converted to a tensor, and normalised for the model.</p></article>
+                <article class="workflow-card"><span class="workflow-number">03</span><div class="workflow-icon">⌘</div><h3>Model inference</h3><p>The trained PyTorch model scores four labels: glioma, meningioma, notumor, and pituitary.</p></article>
+                <article class="workflow-card"><span class="workflow-number">04</span><div class="workflow-icon">⌁</div><h3>Explain & review</h3><p>The interface shows model scores and a Grad-CAM overlay. The overlay is not a tumor boundary or a diagnosis.</p></article>
+            </div>
+        </section>
+
+        <!-- Disclaimer -->
+        <section class="disclaimer-panel">
+
+            <div class="disclaimer-symbol">!</div>
+
+            <div>
+
+                <strong>Important notice</strong>
+
+                <p>
+                    NeuroLens is an educational machine-learning project.
+                    Predictions may be incorrect and are not a substitute
+                    for assessment by a qualified medical professional.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <a class="footer-brand" href="#">
+            NeuroLens<span>.</span>
+        </a>
+
+        <p>
+            NeuroLens · Brain MRI classification prototype.
+            <span>Built for learning and transparent AI exploration.</span>
+        </p>
+
+        <span class="footer-status">
+            <i></i>
+            EDUCATIONAL PROTOTYPE
+        </span>
+
+    </footer>
+
+
+    <!-- Toast notification -->
+    <div class="toast"
+         id="toast"
+         role="status"
+         aria-live="polite"></div>
+
+
+    <script src="./app.js"></script>
+    <script>
+    (() => {
+      const quoteEl = document.getElementById('dailyQuoteTitle');
+      const quoteDate = document.getElementById('quoteDate');
+      const newQuoteBtn = document.getElementById('newQuoteBtn');
+      const reportPrediction = document.getElementById('reportPrediction');
+      const reportScores = document.getElementById('reportScores');
+      const reportStatus = document.getElementById('reportStatus');
+      const resultsEl = document.getElementById('results');
+      const emptyEl = document.getElementById('empty');
+      const printBtn = document.getElementById('printReportBtn');
+      const quotes = [
+        'Great things are built one curious question at a time.',
+        'Progress is proof that small steps matter.',
+        'Stay curious. The next breakthrough may begin with a simple question.',
+        'You do not need to know everything; you just need to keep learning.',
+        'Every bug is feedback. Every fix is progress.',
+        'Build with purpose, test with patience, improve with courage.',
+        'Consistency turns ideas into things people can use.',
+        'Be proud of how far you have come, then take the next step.',
+        'A strong project is made from experiments, not guesses.',
+        'Think clearly, ask better questions, and keep exploring.',
+        'Your future skills are built by what you practise today.',
+        'The goal is not perfection on the first try. It is progress with every try.'
+      ];
+      const today = new Date();
+      const dayIndex = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000) % quotes.length;
+      let quoteIndex = (dayIndex + quotes.length) % quotes.length;
+      function showQuote(index) {
+        quoteEl.textContent = quotes[index];
+        quoteDate.textContent = today.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }).toUpperCase();
+      }
+      showQuote(quoteIndex);
+      newQuoteBtn.addEventListener('click', () => { quoteIndex = (quoteIndex + 1) % quotes.length; showQuote(quoteIndex); });
+
+      function collectReport() {
+        const rawText = (resultsEl?.innerText || '').trim();
+        const hasOutput = rawText.length > 0 && !/awaiting your image|your results and class scores will appear here/i.test(rawText);
+        if (!hasOutput) {
+          reportPrediction.textContent = 'No prediction found yet — analyze an image first.';
+          reportScores.textContent = 'Class scores and visual explanation will be summarized here when the model returns output.';
+          reportStatus.textContent = 'AWAITING ANALYSIS';
+          reportStatus.classList.remove('is-ready');
+          return { hasOutput: false, rawText: '' };
+        }
+        const lines = rawText.split('\n').map(x => x.trim()).filter(Boolean);
+        const firstUseful = lines.find(x => /glioma|meningioma|pituitary|no.?tumou?r|prediction|predicted|classification|result/i.test(x)) || lines[0];
+        reportPrediction.textContent = firstUseful.slice(0, 220);
+        reportScores.textContent = lines.slice(0, 14).join(' • ').slice(0, 1200);
+        reportStatus.textContent = 'OUTPUT CAPTURED';
+        reportStatus.classList.add('is-ready');
+        return { hasOutput: true, rawText };
+      }
+      // Watch only the result container. Observing the entire results panel as well
+      // caused duplicate report scans while the model UI was updating.
+      let reportUpdateQueued = false;
+      const observer = new MutationObserver(() => {
+        if (reportUpdateQueued) return;
+        reportUpdateQueued = true;
+        requestAnimationFrame(() => {
+          reportUpdateQueued = false;
+          collectReport();
+        });
+      });
+      if (resultsEl) observer.observe(resultsEl, { childList: true, subtree: true, characterData: true });
+      printBtn.addEventListener('click', () => {
+        const report = collectReport();
+        if (!report.hasOutput) {
+          alert('Please analyze an MRI image first. The detailed report will be ready after the model displays its results.');
+          document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        const existing = document.getElementById('printableReportText');
+        if (existing) existing.remove();
+        const printable = document.createElement('div');
+        printable.id = 'printableReportText';
+        printable.innerHTML = '<div class="print-report-header"><div class="print-brand">NeuroLens<span>.</span></div><p>EDUCATIONAL BRAIN MRI CLASSIFICATION REPORT</p><h1>Analysis output summary</h1><div class="print-meta">Generated: ' + new Date().toLocaleString() + '</div></div><h2>Model output</h2><pre></pre><h2>Interpretation and limitations</h2><p>This document reproduces the output shown by the NeuroLens educational model. The model may be wrong and can be affected by image quality, training data, and differences between scanners or populations. This output is not a diagnosis and must not be used to make treatment decisions. Consult a qualified healthcare professional for clinical interpretation.</p>';
+        printable.querySelector('pre').textContent = report.rawText;
+        document.body.appendChild(printable);
+        document.body.classList.add('printing-neurolens-report');
+        window.print();
+        document.body.classList.remove('printing-neurolens-report');
+        printable.remove();
+      });
+      collectReport();
+    })();
+    </script>
+
+</body>
+</html>

@@ -1,6 +1,1 @@
-flask>=3.0
-torch>=2.2
-torchvision>=0.17
-pillow>=10.0
-numpy>=1.26
-gunicorn
+-r backend/requirements.txt
