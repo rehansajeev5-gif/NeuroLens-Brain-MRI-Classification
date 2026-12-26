@@ -1,5 +1,7 @@
 # NeuroLens
 
+**Live Website:** [https://neurolens-mri-4y6h.onrender.com/](https://neurolens-mri-4y6h.onrender.com/)
+
 Educational MRI classification with ResNet18, class probabilities, Grad-CAM and printable reports. Use de-identified images only.
 
 ## Local setup
