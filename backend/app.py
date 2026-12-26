@@ -12,7 +12,7 @@ app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 12 * 1024 * 1024
 Image.MAX_IMAGE_PIXELS = 16_000_000
 CLASSES = ["glioma", "meningioma", "notumor", "pituitary"]
-origins = set(os.getenv("FRONTEND_ORIGINS", "https://neurolens-mri.onrender.com").split(","))
+origins = set(os.getenv("FRONTEND_ORIGINS", "https://neurolens-mri-4y6h.onrender.com").split(","))
 origins.update(["http://localhost:8000", "http://127.0.0.1:8000"])
 options = ort.SessionOptions()
 options.intra_op_num_threads = 1
